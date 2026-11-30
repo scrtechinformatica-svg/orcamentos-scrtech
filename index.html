@@ -2,8 +2,12 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0284c7">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0b0f17">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="SCR-Tech">
   <title>SCR-Tech Informatica — Orçamentos</title>
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
@@ -24,13 +28,30 @@
       --success: #10b981;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      overscroll-behavior-y: contain;
+      -webkit-overflow-scrolling: touch;
+    }
 
     body {
       font-family: 'Segoe UI', Roboto, Arial, sans-serif;
       background: var(--bg-app);
       color: var(--text);
       min-height: 100vh;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    input, select, textarea, .sheet, .toast {
+      user-select: text;
+      -webkit-user-select: text;
     }
 
     .topbar {
@@ -60,7 +81,7 @@
       justify-content: center;
       gap: 6px;
       padding: 8px 12px;
-      min-height: 38px;
+      min-height: 40px;
       border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--bg-card);
@@ -70,12 +91,13 @@
       cursor: pointer;
     }
 
+    .btn:active { transform: scale(0.98); }
     .btn:hover { background: #1e293b; }
     .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
     .btn-primary:hover { background: var(--accent-hover); }
     .btn-success { background: rgba(16, 185, 129, 0.16); border-color: rgba(16, 185, 129, 0.4); color: #34d399; }
     .btn-danger { background: rgba(239, 68, 68, 0.15); border-color: rgba(239, 68, 68, 0.4); color: #f87171; }
-    .btn-sm { padding: 6px 10px; min-height: 34px; font-size: 0.78rem; }
+    .btn-sm { padding: 6px 10px; min-height: 36px; font-size: 0.78rem; }
 
     .mobile-tabs {
       display: none;
@@ -88,6 +110,7 @@
     .mobile-tab {
       flex: 1;
       padding: 10px;
+      min-height: 42px;
       border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--bg-input);
@@ -144,7 +167,7 @@
       border: 1px solid var(--border);
       border-radius: 8px;
       color: var(--text);
-      padding: 8px 10px;
+      padding: 9px 11px;
       font-size: 0.9rem;
       font-family: inherit;
     }
