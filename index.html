@@ -707,4 +707,157 @@
       const r = new FileReader();
       r.onload = ev => {
         try {
-          const arr = JSON.parse(ev.target
+          const arr = JSON.parse(ev.target.result);
+          if (Array.isArray(arr)) { setClientes(arr); listarClientesModal(); toast('Backup importado'); }
+        } catch { toast('Arquivo inválido'); }
+      };
+      r.readAsText(f);
+    }
+
+    function renderItensEditor() {
+      const box = document.getElementById('itens-editor');
+      box.innerHTML = '';
+      itens.forEach((it, idx) => {
+        const div = document.createElement('div');
+        div.className = 'item-box';
+        div.innerHTML = `
+          <div class="field item-desc"><label>Descrição</label><input type="text" value="${it.desc.replace(/"/g, '&quot;')}" oninput="itens[${idx}].desc=this.value;renderizar()"></div>
+          <div class="field"><label>Qtd</label><input type="number" min="1" value="${it.qtd}" oninput="itens[${idx}].qtd=Math.max(1,Number(this.value)||1);renderizar()"></div>
+          <div class="field"><label>Valor</label><input type="number" min="0" step="0.01" value="${it.valor}" oninput="itens[${idx}].valor=Math.max(0,Number(this.value)||0);renderizar()"></div>
+          <button type="button" class="btn btn-danger btn-sm item-del" onclick="remItem(${idx})">✕</button>
+        `;
+        box.appendChild(div);
+      });
+      renderizar();
+    }
+
+    function adicionarItem() {
+      itens.push({ desc: '', qtd: 1, valor: 0 });
+      renderItensEditor();
+    }
+
+    function remItem(idx) {
+      if (itens.length === 1) itens[0] = { desc: '', qtd: 1, valor: 0 };
+      else itens.splice(idx, 1);
+      renderItensEditor();
+    }
+
+    function renderizar() {
+      const empNome = document.getElementById('emp-nome').value || 'SCR-Tech Informatica';
+      const empDoc = document.getElementById('emp-doc').value;
+      const empTel = document.getElementById('emp-tel').value;
+      const empPix = document.getElementById('emp-pix').value;
+      const empEnd = document.getElementById('emp-end').value;
+
+      document.getElementById('d-emp-nome').textContent = empNome;
+      document.getElementById('d-foot').textContent = empNome;
+      document.getElementById('d-emp-info').textContent = [empDoc ? `CNPJ/MEI: ${empDoc}` : '', empTel ? `Tel: ${empTel}` : ''].filter(Boolean).join(' | ');
+      document.getElementById('d-emp-end').textContent = empEnd;
+
+      const num = document.getElementById('orc-num').value || '0001';
+      document.getElementById('d-num').textContent = num.startsWith('#') ? num : `#${num}`;
+      document.getElementById('d-data').textContent = `Data: ${dataBR(document.getElementById('orc-data').value)}`;
+      document.getElementById('d-val').textContent = `Validade: ${document.getElementById('orc-val').value || 7} dias`;
+
+      document.getElementById('d-cli-nome').textContent = document.getElementById('cli-nome').value || '-';
+      document.getElementById('d-cli-tel').textContent = document.getElementById('cli-tel').value || '-';
+      document.getElementById('d-cli-doc').textContent = document.getElementById('cli-doc').value || '-';
+      document.getElementById('d-cli-end').textContent = document.getElementById('cli-end').value || '-';
+      document.getElementById('d-cli-equip').textContent = document.getElementById('cli-equip').value || '-';
+
+      const tbody = document.getElementById('d-itens');
+      tbody.innerHTML = '';
+      let sub = 0;
+
+      itens.forEach(it => {
+        const s = it.qtd * it.valor;
+        sub += s;
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${it.desc || 'Item'}</td><td class="center">${it.qtd}</td><td class="right">${moeda(it.valor)}</td><td class="right"><strong>${moeda(s)}</strong></td>`;
+        tbody.appendChild(tr);
+      });
+
+      const desc = Math.max(0, Number(document.getElementById('orc-desc').value) || 0);
+      const tot = Math.max(0, sub - desc);
+      document.getElementById('d-sub').textContent = moeda(sub);
+      const dRow = document.getElementById('d-desc-row');
+      dRow.style.display = desc > 0 ? 'flex' : 'none';
+      document.getElementById('d-desc').textContent = `- ${moeda(desc)}`;
+      document.getElementById('d-tot').textContent = moeda(tot);
+      document.getElementById('d-pag').textContent = document.getElementById('orc-pag').value;
+      document.getElementById('d-pix').textContent = empPix ? `PIX: ${empPix}` : '';
+      document.getElementById('d-obs').textContent = document.getElementById('orc-obs').value;
+
+      ajustarEscala();
+    }
+
+    function novoOrcamento() {
+      const next = Number(localStorage.getItem(KEYS.SEQ) || 1) + 1;
+      localStorage.setItem(KEYS.SEQ, String(next));
+      document.getElementById('orc-num').value = String(next).padStart(4, '0');
+      document.getElementById('orc-data').value = new Date().toISOString().split('T')[0];
+      document.getElementById('cli-select').value = '';
+      document.getElementById('cli-nome').value = '';
+      document.getElementById('cli-tel').value = '';
+      document.getElementById('cli-doc').value = '';
+      document.getElementById('cli-end').value = '';
+      document.getElementById('cli-equip').value = '';
+      document.getElementById('orc-desc').value = '0';
+      itens = [{ desc: '', qtd: 1, valor: 0 }];
+      renderItensEditor();
+      toast('Novo orçamento iniciado');
+    }
+
+    function copiarWhatsApp() {
+      const emp = document.getElementById('emp-nome').value || 'SCR-Tech Informatica';
+      const num = document.getElementById('orc-num').value || '0001';
+      const cli = document.getElementById('cli-nome').value || 'Cliente';
+      const tot = document.getElementById('d-tot').textContent;
+      const pix = document.getElementById('emp-pix').value;
+      const linhas = [`*${emp}*`, `Orçamento #${num}`, `Cliente: ${cli}`, ''];
+      itens.forEach(i => { if (i.desc) linhas.push(`• ${i.qtd}x ${i.desc} (${moeda(i.qtd * i.valor)})`); });
+      linhas.push('', `*Total: ${tot}*`);
+      if (pix) linhas.push(`PIX: ${pix}`);
+      navigator.clipboard.writeText(linhas.join('\n')).then(() => toast('Copiado para o WhatsApp'));
+    }
+
+    function trocarAba(aba) {
+      const edit = document.getElementById('pane-edit');
+      const prev = document.getElementById('pane-prev');
+      document.getElementById('tab-edit').classList.toggle('active', aba === 'edit');
+      document.getElementById('tab-prev').classList.toggle('active', aba === 'prev');
+      edit.classList.toggle('hidden-mobile', aba !== 'edit');
+      prev.classList.toggle('hidden-mobile', aba !== 'prev');
+      ajustarEscala();
+    }
+
+    function ajustarEscala() {
+      const wrap = document.getElementById('sheet-wrap');
+      const sheet = document.getElementById('sheet');
+      if (window.innerWidth > 920) {
+        wrap.style.transform = 'none';
+        wrap.style.height = 'auto';
+        return;
+      }
+      const scale = Math.min(1, (window.innerWidth - 24) / (sheet.offsetWidth || 794));
+      wrap.style.transform = `scale(${scale})`;
+      wrap.style.height = `${sheet.offsetHeight * scale}px`;
+    }
+
+    window.addEventListener('resize', ajustarEscala);
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    const seq = Number(localStorage.getItem(KEYS.SEQ) || 1);
+    document.getElementById('orc-num').value = String(seq).padStart(4, '0');
+    document.getElementById('orc-data').value = new Date().toISOString().split('T')[0];
+    carregarEmpresa();
+    atualizarSelect();
+    renderItensEditor();
+  </script>
+</body>
+</html>
