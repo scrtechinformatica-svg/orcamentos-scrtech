@@ -3,6 +3,7 @@
       "target": {
         "namespace": "android_app",
         "package_name": "io.github.scrtechinformatica_svg.twa",
-        "sha256_cert_fingerprints": ["FF:39:A1:42:5B:F2:1A:B0:4C:0F:F0:86:AF:2D:94:A1:77:CD:A1:97:FB:42:61:B0:95:17:D5:CA:26:ED:E1:5C"]
+        "sha256_cert_fingerprints": ["BA:D3:81:EE:CB:EE:73:8C:48:5D:A0:C8:BA:6E:C2:46:D0:D9:90:42:2C:14:6F:53:7F:8C:51:09:90:99:88:37"]
       }
     }]
+
