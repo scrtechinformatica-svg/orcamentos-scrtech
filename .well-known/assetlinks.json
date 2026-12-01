@@ -2,7 +2,7 @@
       "relation": ["delegate_permission/common.handle_all_urls"],
       "target": {
         "namespace": "android_app",
-        "package_name": "io.github.scrtechinformatica_svg.twa",
+        "package_name": "https://scrtechinformatica-svg.github.io",
         "sha256_cert_fingerprints": ["BA:D3:81:EE:CB:EE:73:8C:48:5D:A0:C8:BA:6E:C2:46:D0:D9:90:42:2C:14:6F:53:7F:8C:51:09:90:99:88:37"]
       }
     }]
