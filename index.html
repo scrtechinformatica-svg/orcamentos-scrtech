@@ -26,6 +26,7 @@
       --muted: #94a3b8;
       --danger: #ef4444;
       --success: #10b981;
+      --warning: #f59e0b;
     }
 
     * {
@@ -57,7 +58,7 @@
     .topbar {
       background: var(--bg-panel);
       border-bottom: 1px solid var(--border);
-      padding: 12px 18px;
+      padding: 12px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -71,22 +72,22 @@
     .brand { display: flex; align-items: center; gap: 10px; }
     .brand-name { font-weight: 700; font-size: 1.05rem; }
     .brand-name span { color: var(--cyan); }
-    .brand-sub { font-size: 0.75rem; color: var(--muted); }
+    .brand-sub { font-size: 0.74rem; color: var(--muted); }
 
-    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .actions { display: flex; gap: 6px; flex-wrap: wrap; }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 8px 12px;
-      min-height: 40px;
+      padding: 8px 11px;
+      min-height: 38px;
       border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--bg-card);
       color: var(--text);
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
     }
@@ -97,7 +98,7 @@
     .btn-primary:hover { background: var(--accent-hover); }
     .btn-success { background: rgba(16, 185, 129, 0.16); border-color: rgba(16, 185, 129, 0.4); color: #34d399; }
     .btn-danger { background: rgba(239, 68, 68, 0.15); border-color: rgba(239, 68, 68, 0.4); color: #f87171; }
-    .btn-sm { padding: 6px 10px; min-height: 36px; font-size: 0.78rem; }
+    .btn-sm { padding: 6px 9px; min-height: 34px; font-size: 0.76rem; }
 
     .mobile-tabs {
       display: none;
@@ -123,17 +124,17 @@
 
     .layout {
       display: grid;
-      grid-template-columns: 440px 1fr;
+      grid-template-columns: 450px 1fr;
       min-height: calc(100vh - 64px);
     }
 
     .editor {
       background: var(--bg-panel);
       border-right: 1px solid var(--border);
-      padding: 16px;
+      padding: 14px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
       overflow-y: auto;
     }
 
@@ -141,11 +142,11 @@
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 14px;
+      padding: 13px;
     }
 
     .card-title {
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 700;
       text-transform: uppercase;
       color: var(--cyan);
@@ -154,12 +155,13 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 8px; }
     .field:last-child { margin-bottom: 0; }
-    label { font-size: 0.76rem; color: var(--muted); font-weight: 600; }
+    label { font-size: 0.75rem; color: var(--muted); font-weight: 600; }
 
     input, select, textarea {
       width: 100%;
@@ -167,13 +169,36 @@
       border: 1px solid var(--border);
       border-radius: 8px;
       color: var(--text);
-      padding: 9px 11px;
-      font-size: 0.9rem;
+      padding: 8px 10px;
+      font-size: 0.88rem;
       font-family: inherit;
     }
 
     input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
-    textarea { min-height: 60px; resize: vertical; }
+    textarea { min-height: 58px; resize: vertical; }
+
+    .quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .chip {
+      background: var(--bg-input);
+      border: 1px solid #263349;
+      color: #cbd5e1;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chip:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
 
     .item-box {
       background: var(--bg-input);
@@ -182,7 +207,7 @@
       padding: 10px;
       margin-bottom: 8px;
       display: grid;
-      grid-template-columns: 1fr 70px 100px 34px;
+      grid-template-columns: 1fr 68px 96px 34px;
       gap: 8px;
       align-items: end;
     }
@@ -203,7 +228,7 @@
       min-height: 297mm;
       background: #ffffff;
       color: #0f172a;
-      padding: 16mm;
+      padding: 15mm;
       box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5);
       display: flex;
       flex-direction: column;
@@ -217,7 +242,7 @@
       align-items: flex-start;
       border-bottom: 2px solid #0284c7;
       padding-bottom: 12px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       gap: 14px;
     }
 
@@ -233,19 +258,30 @@
       border-radius: 8px;
       padding: 8px 12px;
       text-align: right;
-      min-width: 155px;
+      min-width: 165px;
     }
 
     .doc-id .num { font-size: 1.1rem; font-weight: 800; color: #0f172a; }
-    .doc-id .meta { font-size: 0.76rem; color: #475569; }
+    .doc-id .meta { font-size: 0.75rem; color: #475569; margin-top: 2px; }
+    .doc-status {
+      display: inline-block;
+      margin-top: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      background: #e0f2fe;
+      color: #0369a1;
+      text-transform: uppercase;
+    }
 
     .doc-box {
       background: #f8fafc;
       border: 1px solid #e2e8f0;
       border-radius: 8px;
       padding: 10px 12px;
-      margin-bottom: 16px;
-      font-size: 0.84rem;
+      margin-bottom: 14px;
+      font-size: 0.83rem;
     }
 
     .doc-box-title {
@@ -259,27 +295,27 @@
     .doc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; }
     .span-2 { grid-column: 1 / -1; }
 
-    table { width: 100%; border-collapse: collapse; margin-bottom: 16px; font-size: 0.84rem; }
-    th { background: #0f172a; color: #fff; padding: 8px 10px; text-align: left; font-size: 0.74rem; text-transform: uppercase; }
+    table { width: 100%; border-collapse: collapse; margin-bottom: 14px; font-size: 0.83rem; }
+    th { background: #0f172a; color: #fff; padding: 8px 10px; text-align: left; font-size: 0.73rem; text-transform: uppercase; }
     td { padding: 8px 10px; border-bottom: 1px solid #e2e8f0; }
     .right { text-align: right; }
     .center { text-align: center; }
 
-    .totals-wrap { display: flex; justify-content: flex-end; margin-bottom: 16px; }
-    .totals-box { width: 240px; border: 1px solid #cbd5e1; border-radius: 8px; overflow: hidden; }
-    .t-row { display: flex; justify-content: space-between; padding: 7px 12px; font-size: 0.84rem; background: #f8fafc; border-bottom: 1px solid #e2e8f0; }
-    .t-row.final { background: #0284c7; color: #fff; font-weight: 800; font-size: 0.98rem; border-bottom: none; }
+    .totals-wrap { display: flex; justify-content: flex-end; margin-bottom: 14px; }
+    .totals-box { width: 245px; border: 1px solid #cbd5e1; border-radius: 8px; overflow: hidden; }
+    .t-row { display: flex; justify-content: space-between; padding: 7px 12px; font-size: 0.83rem; background: #f8fafc; border-bottom: 1px solid #e2e8f0; }
+    .t-row.final { background: #0284c7; color: #fff; font-weight: 800; font-size: 0.96rem; border-bottom: none; }
 
     .doc-notes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-size: 0.78rem; color: #475569; border-top: 1px solid #e2e8f0; padding-top: 10px; }
     .doc-notes strong { display: block; color: #0f172a; margin-bottom: 2px; }
 
-    .doc-foot { margin-top: 24px; padding-top: 10px; border-top: 1px dashed #cbd5e1; display: flex; justify-content: space-between; font-size: 0.76rem; color: #64748b; }
+    .doc-foot { margin-top: 22px; padding-top: 10px; border-top: 1px dashed #cbd5e1; display: flex; justify-content: space-between; font-size: 0.75rem; color: #64748b; gap: 12px; flex-wrap: wrap; }
 
     .modal {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.8);
+      background: rgba(2, 6, 23, 0.82);
       z-index: 50;
       align-items: center;
       justify-content: center;
@@ -287,11 +323,21 @@
     }
 
     .modal.open { display: flex; }
-    .modal-card { background: var(--bg-panel); border: 1px solid var(--border); border-radius: 10px; width: 100%; max-width: 520px; max-height: 85vh; display: flex; flex-direction: column; overflow: hidden; }
+    .modal-card { background: var(--bg-panel); border: 1px solid var(--border); border-radius: 10px; width: 100%; max-width: 560px; max-height: 86vh; display: flex; flex-direction: column; overflow: hidden; }
     .modal-head { padding: 12px 16px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
     .modal-body { padding: 14px 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
 
-    .client-row { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .list-row {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
 
     .toast {
       position: fixed;
@@ -341,11 +387,13 @@
       </svg>
       <div>
         <div class="brand-name"><span>SCR-Tech</span> Informatica</div>
-        <div class="brand-sub">Gerador de Orçamentos</div>
+        <div class="brand-sub">Orçamentos e Ordens de Serviço</div>
       </div>
     </div>
     <div class="actions">
       <button type="button" class="btn btn-sm" onclick="novoOrcamento()">+ Novo</button>
+      <button type="button" class="btn btn-sm" onclick="salvarNoHistorico()">Salvar Orç.</button>
+      <button type="button" class="btn btn-sm" onclick="abrirHistorico()">Histórico</button>
       <button type="button" class="btn btn-sm" onclick="abrirClientes()">Clientes</button>
       <button type="button" class="btn btn-success btn-sm" onclick="copiarWhatsApp()">WhatsApp</button>
       <button type="button" class="btn btn-primary btn-sm" onclick="window.print()">PDF / Imprimir</button>
@@ -361,7 +409,7 @@
     <section id="pane-edit" class="editor">
       <div class="card">
         <div class="card-title">
-          <span>1. Empresa</span>
+          <span>1. Empresa (Dados Fixos)</span>
           <label class="btn btn-sm" style="cursor:pointer;">
             Logo
             <input type="file" accept="image/*" style="display:none;" onchange="trocarLogo(event)">
@@ -369,7 +417,7 @@
         </div>
         <div class="field">
           <label for="emp-nome">Nome da Empresa</label>
-          <input type="text" id="emp-nome" value="SCR-Tech Informatica" oninput="salvarEmpresa()">
+          <input type="text" id="emp-nome" oninput="salvarEmpresa()">
         </div>
         <div class="grid-2">
           <div class="field">
@@ -392,7 +440,7 @@
       </div>
 
       <div class="card">
-        <div class="card-title"><span>2. Orçamento</span></div>
+        <div class="card-title"><span>2. Orçamento e Status</span></div>
         <div class="grid-2">
           <div class="field">
             <label for="orc-num">Número</label>
@@ -407,6 +455,19 @@
             <input type="number" id="orc-val" value="7" min="1" oninput="renderizar()">
           </div>
           <div class="field">
+            <label for="orc-prazo">Prazo de Entrega</label>
+            <input type="text" id="orc-prazo" value="Até 48h úteis" oninput="renderizar()">
+          </div>
+          <div class="field">
+            <label for="orc-status">Status</label>
+            <select id="orc-status" onchange="renderizar()">
+              <option value="Em análise">Em análise</option>
+              <option value="Aprovado">Aprovado</option>
+              <option value="Aguardando peça">Aguardando peça</option>
+              <option value="Concluído">Concluído</option>
+            </select>
+          </div>
+          <div class="field">
             <label for="orc-desc">Desconto (R$)</label>
             <input type="number" id="orc-desc" value="0" min="0" step="0.01" oninput="renderizar()">
           </div>
@@ -415,7 +476,7 @@
 
       <div class="card">
         <div class="card-title">
-          <span>3. Cliente</span>
+          <span>3. Cliente e Equipamento</span>
           <button type="button" class="btn btn-primary btn-sm" onclick="salvarCliente()">Salvar Cliente</button>
         </div>
         <div class="field">
@@ -442,17 +503,24 @@
           <label for="cli-end">Endereço</label>
           <input type="text" id="cli-end" oninput="renderizar()">
         </div>
-        <div class="field">
-          <label for="cli-equip">Equipamento / Serviço</label>
-          <input type="text" id="cli-equip" oninput="renderizar()">
+        <div class="grid-2">
+          <div class="field">
+            <label for="cli-equip">Equipamento / Modelo</label>
+            <input type="text" id="cli-equip" oninput="renderizar()">
+          </div>
+          <div class="field">
+            <label for="cli-senha">Senha / Padrão</label>
+            <input type="text" id="cli-senha" placeholder="Ex: 1234 ou Sem senha" oninput="renderizar()">
+          </div>
         </div>
       </div>
 
       <div class="card">
         <div class="card-title">
-          <span>4. Itens</span>
+          <span>4. Itens e Serviços Rápidos</span>
           <button type="button" class="btn btn-primary btn-sm" onclick="adicionarItem()">+ Item</button>
         </div>
+        <div class="quick-chips" id="catalogo-rapido"></div>
         <div id="itens-editor"></div>
       </div>
 
@@ -464,7 +532,7 @@
         </div>
         <div class="field">
           <label for="orc-obs">Observações / Garantia</label>
-          <textarea id="orc-obs" oninput="renderizar()">Garantia de 90 dias sobre serviços e peças.</textarea>
+          <textarea id="orc-obs" oninput="renderizar()">Garantia de 90 dias sobre serviços e peças. Equipamentos não retirados em 90 dias sujeitos a taxa de guarda.</textarea>
         </div>
       </div>
     </section>
@@ -487,17 +555,20 @@
                 <div id="d-num" class="num">#0001</div>
                 <div id="d-data" class="meta"></div>
                 <div id="d-val" class="meta"></div>
+                <div id="d-prazo" class="meta"></div>
+                <div id="d-status" class="doc-status">Em análise</div>
               </div>
             </div>
 
             <div class="doc-box">
-              <div class="doc-box-title">Dados do Cliente</div>
+              <div class="doc-box-title">Dados do Cliente e Equipamento</div>
               <div class="doc-grid">
                 <div><strong>Cliente:</strong> <span id="d-cli-nome">-</span></div>
                 <div><strong>Telefone:</strong> <span id="d-cli-tel">-</span></div>
                 <div><strong>CPF/CNPJ:</strong> <span id="d-cli-doc">-</span></div>
                 <div><strong>Endereço:</strong> <span id="d-cli-end">-</span></div>
-                <div class="span-2"><strong>Equipamento/Ref.:</strong> <span id="d-cli-equip">-</span></div>
+                <div><strong>Equipamento:</strong> <span id="d-cli-equip">-</span></div>
+                <div><strong>Senha/Ref.:</strong> <span id="d-cli-senha">-</span></div>
               </div>
             </div>
 
@@ -528,7 +599,7 @@
                 <div id="d-pix" style="margin-top:4px; font-weight:700; color:#0284c7;"></div>
               </div>
               <div>
-                <strong>Observações</strong>
+                <strong>Observações e Garantia</strong>
                 <span id="d-obs"></span>
               </div>
             </div>
@@ -547,15 +618,15 @@
     <div class="modal-card">
       <div class="modal-head">
         <strong>Clientes Salvos</strong>
-        <button type="button" class="btn btn-sm" onclick="fecharClientes()">Fechar</button>
+        <button type="button" class="btn btn-sm" onclick="fecharModal('modal-cli')">Fechar</button>
       </div>
       <div class="modal-body">
         <input type="text" id="busca-cli" placeholder="Buscar por nome ou telefone..." oninput="listarClientesModal()">
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button type="button" class="btn btn-sm" onclick="exportarJSON()">Exportar Backup (.json)</button>
+          <button type="button" class="btn btn-sm" onclick="exportarBackupCompleto()">Exportar Backup (.json)</button>
           <label class="btn btn-sm" style="cursor:pointer;">
             Importar Backup (.json)
-            <input type="file" accept=".json" style="display:none;" onchange="importarJSON(event)">
+            <input type="file" accept=".json" style="display:none;" onchange="importarBackupCompleto(event)">
           </label>
         </div>
         <div id="lista-cli"></div>
@@ -563,14 +634,46 @@
     </div>
   </div>
 
+  <div id="modal-hist" class="modal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <strong>Histórico de Orçamentos</strong>
+        <button type="button" class="btn btn-sm" onclick="fecharModal('modal-hist')">Fechar</button>
+      </div>
+      <div class="modal-body">
+        <input type="text" id="busca-hist" placeholder="Buscar por número, cliente ou status..." oninput="listarHistoricoModal()">
+        <div id="lista-hist"></div>
+      </div>
+    </div>
+  </div>
+
   <div id="toast" class="toast"></div>
 
   <script>
+    // Edite aqui seus dados fixos padrão caso queira que sempre venham preenchidos
+    const EMPRESA_PADRAO = {
+      nome: 'SCR-Tech Informatica',
+      doc: '',
+      tel: '',
+      pix: '',
+      end: ''
+    };
+
+    // Catálogo rápido de serviços/peças (você pode ajustar nomes e valores aqui)
+    const CATALOGO_RAPIDO = [
+      { desc: 'Formatação + Sistema + Drivers', qtd: 1, valor: 120 },
+      { desc: 'Limpeza interna + Pasta térmica', qtd: 1, valor: 90 },
+      { desc: 'Instalação de SSD + Clonagem', qtd: 1, valor: 100 },
+      { desc: 'Diagnóstico / Avaliação técnica', qtd: 1, valor: 50 },
+      { desc: 'Visita técnica presencial', qtd: 1, valor: 70 }
+    ];
+
     const KEYS = {
-      EMP: 'scr_emp_v3',
-      CLI: 'scr_cli_v3',
-      SEQ: 'scr_seq_v3',
-      LOGO: 'scr_logo_v3'
+      EMP: 'scr_emp_v4',
+      CLI: 'scr_cli_v4',
+      HIST: 'scr_hist_v4',
+      SEQ: 'scr_seq_v4',
+      LOGO: 'scr_logo_v4'
     };
 
     const LOGO_SVG = `<svg width="64" height="64" viewBox="0 0 120 120" fill="none"><rect x="34" y="34" width="52" height="52" rx="10" fill="#0f172a" stroke="#14b8d4" stroke-width="4"/><path d="M51 52L43 60L51 68M69 52L77 60L69 68M63 48L57 72" stroke="#14b8d4" stroke-width="3.5" stroke-linecap="round"/></svg>`;
@@ -595,6 +698,10 @@
       return `${p[2]}/${p[1]}/${p[0]}`;
     }
 
+    function fecharModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
     function salvarEmpresa() {
       localStorage.setItem(KEYS.EMP, JSON.stringify({
         nome: document.getElementById('emp-nome').value,
@@ -607,12 +714,13 @@
     }
 
     function carregarEmpresa() {
-      const d = JSON.parse(localStorage.getItem(KEYS.EMP) || '{}');
-      if (d.nome) document.getElementById('emp-nome').value = d.nome;
-      if (d.doc) document.getElementById('emp-doc').value = d.doc;
-      if (d.tel) document.getElementById('emp-tel').value = d.tel;
-      if (d.pix) document.getElementById('emp-pix').value = d.pix;
-      if (d.end) document.getElementById('emp-end').value = d.end;
+      const saved = JSON.parse(localStorage.getItem(KEYS.EMP) || 'null');
+      const d = { ...EMPRESA_PADRAO, ...(saved || {}) };
+      document.getElementById('emp-nome').value = d.nome || '';
+      document.getElementById('emp-doc').value = d.doc || '';
+      document.getElementById('emp-tel').value = d.tel || '';
+      document.getElementById('emp-pix').value = d.pix || '';
+      document.getElementById('emp-end').value = d.end || '';
       desenharLogo();
     }
 
@@ -639,10 +747,10 @@
 
     function setClientes(arr) {
       localStorage.setItem(KEYS.CLI, JSON.stringify(arr));
-      atualizarSelect();
+      atualizarSelectClientes();
     }
 
-    function atualizarSelect() {
+    function atualizarSelectClientes() {
       const sel = document.getElementById('cli-select');
       const arr = getClientes();
       sel.innerHTML = '<option value="">-- Selecionar cliente salvo --</option>';
@@ -687,17 +795,13 @@
       listarClientesModal();
     }
 
-    function fecharClientes() {
-      document.getElementById('modal-cli').classList.remove('open');
-    }
-
     function listarClientesModal() {
       const q = document.getElementById('busca-cli').value.toLowerCase();
       const box = document.getElementById('lista-cli');
       box.innerHTML = '';
       getClientes().map((c, i) => ({ ...c, i })).filter(c => c.nome.toLowerCase().includes(q) || (c.tel || '').toLowerCase().includes(q)).forEach(c => {
         const div = document.createElement('div');
-        div.className = 'client-row';
+        div.className = 'list-row';
         div.innerHTML = `<div><strong>${c.nome}</strong><div style="font-size:0.76rem;color:#94a3b8;">${[c.tel, c.end].filter(Boolean).join(' • ')}</div></div><div style="display:flex;gap:6px;"><button type="button" class="btn btn-primary btn-sm" onclick="usarCli(${c.i})">Usar</button><button type="button" class="btn btn-danger btn-sm" onclick="delCli(${c.i})">X</button></div>`;
         box.appendChild(div);
       });
@@ -706,7 +810,7 @@
     function usarCli(i) {
       document.getElementById('cli-select').value = i;
       carregarClienteSelecionado();
-      fecharClientes();
+      fecharModal('modal-cli');
     }
 
     function delCli(i) {
@@ -716,25 +820,171 @@
       listarClientesModal();
     }
 
-    function exportarJSON() {
-      const blob = new Blob([JSON.stringify(getClientes(), null, 2)], { type: 'application/json' });
+    function getHistorico() {
+      return JSON.parse(localStorage.getItem(KEYS.HIST) || '[]');
+    }
+
+    function setHistorico(arr) {
+      localStorage.setItem(KEYS.HIST, JSON.stringify(arr));
+    }
+
+    function capturarEstadoOrcamento() {
+      return {
+        num: document.getElementById('orc-num').value || '0001',
+        data: document.getElementById('orc-data').value,
+        val: document.getElementById('orc-val').value || '7',
+        prazo: document.getElementById('orc-prazo').value || '',
+        status: document.getElementById('orc-status').value || 'Em análise',
+        desc: Number(document.getElementById('orc-desc').value) || 0,
+        cliNome: document.getElementById('cli-nome').value || '',
+        cliTel: document.getElementById('cli-tel').value || '',
+        cliDoc: document.getElementById('cli-doc').value || '',
+        cliEnd: document.getElementById('cli-end').value || '',
+        cliEquip: document.getElementById('cli-equip').value || '',
+        cliSenha: document.getElementById('cli-senha').value || '',
+        pag: document.getElementById('orc-pag').value || '',
+        obs: document.getElementById('orc-obs').value || '',
+        itens: itens.map(x => ({ ...x })),
+        total: document.getElementById('d-tot').textContent,
+        salvoEm: new Date().toISOString()
+      };
+    }
+
+    function salvarNoHistorico() {
+      const estado = capturarEstadoOrcamento();
+      const arr = getHistorico();
+      const idx = arr.findIndex(x => String(x.num) === String(estado.num));
+      if (idx >= 0) arr[idx] = estado;
+      else arr.unshift(estado);
+      setHistorico(arr);
+      toast(`Orçamento #${estado.num} salvo no histórico`);
+    }
+
+    function abrirHistorico() {
+      document.getElementById('modal-hist').classList.add('open');
+      listarHistoricoModal();
+    }
+
+    function listarHistoricoModal() {
+      const q = document.getElementById('busca-hist').value.toLowerCase();
+      const box = document.getElementById('lista-hist');
+      box.innerHTML = '';
+      const lista = getHistorico().map((h, i) => ({ ...h, i })).filter(h =>
+        String(h.num).toLowerCase().includes(q) ||
+        (h.cliNome || '').toLowerCase().includes(q) ||
+        (h.status || '').toLowerCase().includes(q)
+      );
+
+      if (!lista.length) {
+        box.innerHTML = '<div style="font-size:0.82rem;color:#94a3b8;">Nenhum orçamento salvo ainda. Clique em "Salvar Orç." na barra superior.</div>';
+        return;
+      }
+
+      lista.forEach(h => {
+        const div = document.createElement('div');
+        div.className = 'list-row';
+        div.innerHTML = `
+          <div>
+            <strong>#${h.num} — ${h.cliNome || 'Sem cliente'}</strong>
+            <div style="font-size:0.75rem;color:#94a3b8;">${h.status || 'Em análise'} • ${h.total || 'R$ 0,00'} • ${dataBR(h.data)}</div>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="btn btn-primary btn-sm" onclick="carregarHistorico(${h.i})">Abrir</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="excluirHistorico(${h.i})">X</button>
+          </div>
+        `;
+        box.appendChild(div);
+      });
+    }
+
+    function carregarHistorico(i) {
+      const h = getHistorico()[i];
+      if (!h) return;
+      document.getElementById('orc-num').value = h.num || '0001';
+      document.getElementById('orc-data').value = h.data || new Date().toISOString().split('T')[0];
+      document.getElementById('orc-val').value = h.val || '7';
+      document.getElementById('orc-prazo').value = h.prazo || '';
+      document.getElementById('orc-status').value = h.status || 'Em análise';
+      document.getElementById('orc-desc').value = h.desc || 0;
+      document.getElementById('cli-nome').value = h.cliNome || '';
+      document.getElementById('cli-tel').value = h.cliTel || '';
+      document.getElementById('cli-doc').value = h.cliDoc || '';
+      document.getElementById('cli-end').value = h.cliEnd || '';
+      document.getElementById('cli-equip').value = h.cliEquip || '';
+      document.getElementById('cli-senha').value = h.cliSenha || '';
+      document.getElementById('orc-pag').value = h.pag || '';
+      document.getElementById('orc-obs').value = h.obs || '';
+      itens = Array.isArray(h.itens) && h.itens.length ? h.itens.map(x => ({ ...x })) : [{ desc: '', qtd: 1, valor: 0 }];
+      renderItensEditor();
+      fecharModal('modal-hist');
+      toast(`Orçamento #${h.num} carregado`);
+    }
+
+    function excluirHistorico(i) {
+      const arr = getHistorico();
+      arr.splice(i, 1);
+      setHistorico(arr);
+      listarHistoricoModal();
+    }
+
+    function exportarBackupCompleto() {
+      const payload = {
+        clientes: getClientes(),
+        historico: getHistorico(),
+        empresa: JSON.parse(localStorage.getItem(KEYS.EMP) || 'null')
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = 'clientes-scrtech.json';
+      a.download = 'backup-scrtech.json';
       a.click();
     }
 
-    function importarJSON(e) {
+    function importarBackupCompleto(e) {
       const f = e.target.files[0];
       if (!f) return;
       const r = new FileReader();
       r.onload = ev => {
         try {
-          const arr = JSON.parse(ev.target.result);
-          if (Array.isArray(arr)) { setClientes(arr); listarClientesModal(); toast('Backup importado'); }
-        } catch { toast('Arquivo inválido'); }
+          const data = JSON.parse(ev.target.result);
+          if (Array.isArray(data)) {
+            setClientes(data);
+          } else if (data && typeof data === 'object') {
+            if (Array.isArray(data.clientes)) setClientes(data.clientes);
+            if (Array.isArray(data.historico)) setHistorico(data.historico);
+            if (data.empresa) {
+              localStorage.setItem(KEYS.EMP, JSON.stringify(data.empresa));
+              carregarEmpresa();
+            }
+          }
+          listarClientesModal();
+          toast('Backup importado com sucesso');
+        } catch {
+          toast('Arquivo de backup inválido');
+        }
       };
       r.readAsText(f);
+    }
+
+    function renderCatalogoRapido() {
+      const box = document.getElementById('catalogo-rapido');
+      box.innerHTML = '';
+      CATALOGO_RAPIDO.forEach(item => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'chip';
+        btn.textContent = `+ ${item.desc} (${moeda(item.valor)})`;
+        btn.onclick = () => {
+          if (itens.length === 1 && !itens[0].desc && Number(itens[0].valor) === 0) {
+            itens[0] = { ...item };
+          } else {
+            itens.push({ ...item });
+          }
+          renderItensEditor();
+          toast('Item adicionado');
+        };
+        box.appendChild(btn);
+      });
     }
 
     function renderItensEditor() {
@@ -781,12 +1031,16 @@
       document.getElementById('d-num').textContent = num.startsWith('#') ? num : `#${num}`;
       document.getElementById('d-data').textContent = `Data: ${dataBR(document.getElementById('orc-data').value)}`;
       document.getElementById('d-val').textContent = `Validade: ${document.getElementById('orc-val').value || 7} dias`;
+      const prazo = document.getElementById('orc-prazo').value;
+      document.getElementById('d-prazo').textContent = prazo ? `Prazo: ${prazo}` : '';
+      document.getElementById('d-status').textContent = document.getElementById('orc-status').value || 'Em análise';
 
       document.getElementById('d-cli-nome').textContent = document.getElementById('cli-nome').value || '-';
       document.getElementById('d-cli-tel').textContent = document.getElementById('cli-tel').value || '-';
       document.getElementById('d-cli-doc').textContent = document.getElementById('cli-doc').value || '-';
       document.getElementById('d-cli-end').textContent = document.getElementById('cli-end').value || '-';
       document.getElementById('d-cli-equip').textContent = document.getElementById('cli-equip').value || '-';
+      document.getElementById('d-cli-senha').textContent = document.getElementById('cli-senha').value || '-';
 
       const tbody = document.getElementById('d-itens');
       tbody.innerHTML = '';
@@ -819,12 +1073,14 @@
       localStorage.setItem(KEYS.SEQ, String(next));
       document.getElementById('orc-num').value = String(next).padStart(4, '0');
       document.getElementById('orc-data').value = new Date().toISOString().split('T')[0];
+      document.getElementById('orc-status').value = 'Em análise';
       document.getElementById('cli-select').value = '';
       document.getElementById('cli-nome').value = '';
       document.getElementById('cli-tel').value = '';
       document.getElementById('cli-doc').value = '';
       document.getElementById('cli-end').value = '';
       document.getElementById('cli-equip').value = '';
+      document.getElementById('cli-senha').value = '';
       document.getElementById('orc-desc').value = '0';
       itens = [{ desc: '', qtd: 1, valor: 0 }];
       renderItensEditor();
@@ -834,14 +1090,22 @@
     function copiarWhatsApp() {
       const emp = document.getElementById('emp-nome').value || 'SCR-Tech Informatica';
       const num = document.getElementById('orc-num').value || '0001';
+      const status = document.getElementById('orc-status').value || 'Em análise';
       const cli = document.getElementById('cli-nome').value || 'Cliente';
+      const equip = document.getElementById('cli-equip').value;
+      const prazo = document.getElementById('orc-prazo').value;
       const tot = document.getElementById('d-tot').textContent;
       const pix = document.getElementById('emp-pix').value;
-      const linhas = [`*${emp}*`, `Orçamento #${num}`, `Cliente: ${cli}`, ''];
+
+      const linhas = [`*${emp}*`, `Orçamento #${num} (${status})`, `Cliente: ${cli}`];
+      if (equip) linhas.push(`Equipamento: ${equip}`);
+      if (prazo) linhas.push(`Prazo: ${prazo}`);
+      linhas.push('');
       itens.forEach(i => { if (i.desc) linhas.push(`• ${i.qtd}x ${i.desc} (${moeda(i.qtd * i.valor)})`); });
       linhas.push('', `*Total: ${tot}*`);
       if (pix) linhas.push(`PIX: ${pix}`);
-      navigator.clipboard.writeText(linhas.join('\n')).then(() => toast('Copiado para o WhatsApp'));
+
+      navigator.clipboard.writeText(linhas.join('\n')).then(() => toast('Resumo copiado para o WhatsApp'));
     }
 
     function trocarAba(aba) {
@@ -879,7 +1143,8 @@
     document.getElementById('orc-num').value = String(seq).padStart(4, '0');
     document.getElementById('orc-data').value = new Date().toISOString().split('T')[0];
     carregarEmpresa();
-    atualizarSelect();
+    renderCatalogoRapido();
+    atualizarSelectClientes();
     renderItensEditor();
   </script>
 </body>
