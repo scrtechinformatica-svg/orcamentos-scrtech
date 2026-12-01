@@ -394,6 +394,7 @@
       <button type="button" class="btn btn-sm" onclick="novoOrcamento()">+ Novo</button>
       <button type="button" class="btn btn-sm" onclick="salvarNoHistorico()">Salvar Orç.</button>
       <button type="button" class="btn btn-sm" onclick="abrirHistorico()">Histórico</button>
+      <button type="button" class="btn btn-sm" onclick="abrirProdutos()">Produtos</button>
       <button type="button" class="btn btn-sm" onclick="abrirClientes()">Clientes</button>
       <button type="button" class="btn btn-success btn-sm" onclick="copiarWhatsApp()">WhatsApp</button>
       <button type="button" class="btn btn-primary btn-sm" onclick="window.print()">PDF / Imprimir</button>
@@ -517,8 +518,17 @@
 
       <div class="card">
         <div class="card-title">
-          <span>4. Itens e Serviços Rápidos</span>
-          <button type="button" class="btn btn-primary btn-sm" onclick="adicionarItem()">+ Item</button>
+          <span>4. Itens e Produtos Salvos</span>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="btn btn-sm" onclick="abrirProdutos()">Cadastrar</button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="adicionarItem()">+ Item</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="prod-select">Pegar Produto / Serviço Salvo</label>
+          <select id="prod-select" onchange="adicionarProdutoSelecionado()">
+            <option value="">-- Selecionar produto salvo para adicionar --</option>
+          </select>
         </div>
         <div class="quick-chips" id="catalogo-rapido"></div>
         <div id="itens-editor"></div>
@@ -614,6 +624,34 @@
     </section>
   </main>
 
+  <div id="modal-prod" class="modal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <strong>Cadastro de Produtos e Serviços</strong>
+        <button type="button" class="btn btn-sm" onclick="fecharModal('modal-prod')">Fechar</button>
+      </div>
+      <div class="modal-body">
+        <div class="card" style="padding:10px;">
+          <div class="field">
+            <label for="cad-prod-desc">Nome do Produto / Serviço</label>
+            <input type="text" id="cad-prod-desc" placeholder="Ex: SSD NVMe 500GB ou Formatação">
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="cad-prod-valor">Valor Padrão (R$)</label>
+              <input type="number" id="cad-prod-valor" min="0" step="0.01" placeholder="0.00">
+            </div>
+            <div class="field" style="justify-content:flex-end;">
+              <button type="button" class="btn btn-primary btn-sm" style="width:100%; min-height:38px;" onclick="salvarProdutoCadastro()">Salvar Produto</button>
+            </div>
+          </div>
+        </div>
+        <input type="text" id="busca-prod" placeholder="Buscar produto salvo..." oninput="listarProdutosModal()">
+        <div id="lista-prod"></div>
+      </div>
+    </div>
+  </div>
+
   <div id="modal-cli" class="modal">
     <div class="modal-card">
       <div class="modal-head">
@@ -659,7 +697,7 @@
       end: ''
     };
 
-    // Catálogo rápido de serviços/peças (você pode ajustar nomes e valores aqui)
+    // Atalhos rápidos iniciais (também podem ser cadastrados na aba Produtos)
     const CATALOGO_RAPIDO = [
       { desc: 'Formatação + Sistema + Drivers', qtd: 1, valor: 120 },
       { desc: 'Limpeza interna + Pasta térmica', qtd: 1, valor: 90 },
@@ -671,6 +709,7 @@
     const KEYS = {
       EMP: 'scr_emp_v4',
       CLI: 'scr_cli_v4',
+      PROD: 'scr_prod_v4',
       HIST: 'scr_hist_v4',
       SEQ: 'scr_seq_v4',
       LOGO: 'scr_logo_v4'
@@ -739,6 +778,107 @@
         toast('Logo atualizada');
       };
       r.readAsDataURL(f);
+    }
+
+    function getProdutos() {
+      return JSON.parse(localStorage.getItem(KEYS.PROD) || '[]');
+    }
+
+    function setProdutos(arr) {
+      localStorage.setItem(KEYS.PROD, JSON.stringify(arr));
+      atualizarSelectProdutos();
+    }
+
+    function atualizarSelectProdutos() {
+      const sel = document.getElementById('prod-select');
+      const arr = getProdutos();
+      sel.innerHTML = '<option value="">-- Selecionar produto salvo para adicionar --</option>';
+      arr.forEach((p, i) => {
+        const opt = document.createElement('option');
+        opt.value = i;
+        opt.textContent = `${p.desc} (${moeda(p.valor)})`;
+        sel.appendChild(opt);
+      });
+    }
+
+    function abrirProdutos() {
+      document.getElementById('modal-prod').classList.add('open');
+      listarProdutosModal();
+    }
+
+    function salvarProdutoCadastro() {
+      const desc = document.getElementById('cad-prod-desc').value.trim();
+      const valor = Math.max(0, Number(document.getElementById('cad-prod-valor').value) || 0);
+      if (!desc) return toast('Digite o nome do produto ou serviço');
+
+      const arr = getProdutos();
+      const idx = arr.findIndex(x => x.desc.toLowerCase() === desc.toLowerCase());
+      const novo = { desc, qtd: 1, valor };
+      if (idx >= 0) arr[idx] = novo;
+      else arr.push(novo);
+
+      setProdutos(arr);
+      document.getElementById('cad-prod-desc').value = '';
+      document.getElementById('cad-prod-valor').value = '';
+      listarProdutosModal();
+      toast('Produto salvo');
+    }
+
+    function listarProdutosModal() {
+      const q = (document.getElementById('busca-prod')?.value || '').toLowerCase();
+      const box = document.getElementById('lista-prod');
+      box.innerHTML = '';
+      const lista = getProdutos().map((p, i) => ({ ...p, i })).filter(p => p.desc.toLowerCase().includes(q));
+
+      if (!lista.length) {
+        box.innerHTML = '<div style="font-size:0.82rem;color:#94a3b8;">Nenhum produto salvo ainda. Cadastre acima para usar rápido nos orçamentos.</div>';
+        return;
+      }
+
+      lista.forEach(p => {
+        const div = document.createElement('div');
+        div.className = 'list-row';
+        div.innerHTML = `
+          <div>
+            <strong>${p.desc}</strong>
+            <div style="font-size:0.76rem;color:#94a3b8;">Valor padrão: ${moeda(p.valor)}</div>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="btn btn-primary btn-sm" onclick="inserirProdutoNoOrcamento(${p.i}, true)">Usar</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="excluirProduto(${p.i})">X</button>
+          </div>
+        `;
+        box.appendChild(div);
+      });
+    }
+
+    function inserirProdutoNoOrcamento(i, fechar = false) {
+      const p = getProdutos()[Number(i)];
+      if (!p) return;
+      const item = { desc: p.desc, qtd: 1, valor: Number(p.valor) || 0 };
+      if (itens.length === 1 && !itens[0].desc && Number(itens[0].valor) === 0) {
+        itens[0] = item;
+      } else {
+        itens.push(item);
+      }
+      renderItensEditor();
+      if (fechar) fecharModal('modal-prod');
+      toast('Produto adicionado ao orçamento');
+    }
+
+    function adicionarProdutoSelecionado() {
+      const sel = document.getElementById('prod-select');
+      if (sel.value === '') return;
+      inserirProdutoNoOrcamento(sel.value, false);
+      sel.value = '';
+    }
+
+    function excluirProduto(i) {
+      const arr = getProdutos();
+      arr.splice(i, 1);
+      setProdutos(arr);
+      listarProdutosModal();
+      toast('Produto removido');
     }
 
     function getClientes() {
@@ -930,6 +1070,7 @@
     function exportarBackupCompleto() {
       const payload = {
         clientes: getClientes(),
+        produtos: getProdutos(),
         historico: getHistorico(),
         empresa: JSON.parse(localStorage.getItem(KEYS.EMP) || 'null')
       };
@@ -951,6 +1092,7 @@
             setClientes(data);
           } else if (data && typeof data === 'object') {
             if (Array.isArray(data.clientes)) setClientes(data.clientes);
+            if (Array.isArray(data.produtos)) setProdutos(data.produtos);
             if (Array.isArray(data.historico)) setHistorico(data.historico);
             if (data.empresa) {
               localStorage.setItem(KEYS.EMP, JSON.stringify(data.empresa));
@@ -1144,6 +1286,7 @@
     document.getElementById('orc-data').value = new Date().toISOString().split('T')[0];
     carregarEmpresa();
     renderCatalogoRapido();
+    atualizarSelectProdutos();
     atualizarSelectClientes();
     renderItensEditor();
   </script>
